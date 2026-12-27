@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Money Manager
 
 An offline Android personal finance ledger built with Java, XML, Material Components and SQLite. Settings allows an optional local display name. Guest and named use share the same on-device ledger.
@@ -99,3 +100,7 @@ app/src/main/
   res/xml/backup_rules.xml
   res/xml/data_extraction_rules.xml
 ```
+=======
+# money_manager
+android app money manager
+>>>>>>> ca0a4765459cac260eb5527d7ae3d81e812157e4
