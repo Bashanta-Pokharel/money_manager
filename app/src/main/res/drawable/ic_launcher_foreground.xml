@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Gold coin ring -->
+    <path android:fillColor="#F7C75A" android:pathData="M54,24a30,30 0,1 1,0 60a30,30 0,1 1,0 -60z"/>
+    <path android:fillColor="#173C89" android:pathData="M54,28a26,26 0,1 1,0 52a26,26 0,1 1,0 -52z"/>
+    <!-- B monogram -->
+    <path android:fillColor="#F7C75A" android:fillType="evenOdd"
+        android:pathData="M42,36h15q12,0 12,9q0,6 -5,8q7,2 7,9q0,11 -14,11H42z M50,43v7h7q5,0 5,-4q0,-3 -5,-3z M50,57v9h8q6,0 6,-5q0,-4 -6,-4z"/>
+    <path android:fillColor="#E4F6EB" android:pathData="M46,32h4v4h-4z M54,32h4v4h-4z M46,73h4v4h-4z M54,73h4v4h-4z"/>
+</vector>

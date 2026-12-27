@@ -1,0 +1,11 @@
+<resources>
+    <color name="ink">#172744</color>
+    <color name="muted">#4F6078</color>
+    <color name="brand">#2458BC</color>
+    <color name="surface_bg">#F1F5FC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="credit">#2458BC</color>
+    <color name="debit">#C5344B</color>
+    <color name="line">#D9E3F4</color>
+    <color name="accent_red">#C5344B</color>
+</resources>

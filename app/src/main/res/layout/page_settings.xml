@@ -1,0 +1,56 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_marginBottom="16dp">
+        <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your profile"/>
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Use a display name or continue as a guest. Transactions remain available in either mode." android:paddingTop="4dp"/>
+        <EditText android:id="@+id/username_input" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Display name" android:inputType="textPersonName|textCapWords" android:maxLength="32" android:singleLine="true"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/save_username" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Save display name"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/guest_profile" style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Use guest profile"/>
+    </LinearLayout>
+    <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Monthly spending limit"/>
+    <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Choose how much you want to spend each calendar month." android:paddingTop="4dp" android:paddingBottom="12dp"/>
+    <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1. Choose limit type" android:textColor="@color/ink" android:textSize="18sp" android:textStyle="bold"/>
+        <RadioGroup android:id="@+id/limit_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <RadioButton android:id="@+id/mode_percent" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="Percentage of monthly income"/>
+            <RadioButton android:id="@+id/mode_fixed" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="Fixed amount in rupees"/>
+        </RadioGroup>
+        <LinearLayout android:id="@+id/percent_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Set a share of this month's total credits. For example, 80% of Rs. 10,000 is Rs. 8,000." android:paddingTop="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/preset_80" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="80%"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/preset_90" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="90%"/>
+            </LinearLayout>
+            <EditText android:id="@+id/percent_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Income percentage (1–100)" android:inputType="number" android:maxLength="3"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/fixed_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Set the same rupee limit each month, regardless of income." android:paddingTop="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/preset_5000" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Rs. 5,000"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/preset_10000" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Rs. 10,000"/>
+            </LinearLayout>
+            <EditText android:id="@+id/limit_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Custom amount in Rs." android:inputType="numberDecimal"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2. Choose warning point" android:textColor="@color/ink" android:textSize="18sp" android:textStyle="bold"/>
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show a warning when spending reaches this share of your limit."/>
+        <RadioGroup android:id="@+id/warning_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/warn_80" android:layout_width="wrap_content" android:layout_height="48dp" android:text="80%"/>
+            <RadioButton android:id="@+id/warn_90" android:layout_width="wrap_content" android:layout_height="48dp" android:text="90%"/>
+            <RadioButton android:id="@+id/warn_100" android:layout_width="wrap_content" android:layout_height="48dp" android:text="100%"/>
+        </RadioGroup>
+    </LinearLayout>
+    <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="This month preview" android:textColor="@color/brand" android:textSize="18sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/budget_preview" style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="4dp" android:paddingTop="6dp"/>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/save_limit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Save monthly limit"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/clear_limit" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Turn off monthly limit"/>
+</LinearLayout>

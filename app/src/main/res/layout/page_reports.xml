@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/report_totals" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="17sp" android:lineSpacingExtra="6dp"/>
+    <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="Daily expenses"/>
+    <LinearLayout android:id="@+id/daily_chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="Monthly expenses"/>
+    <LinearLayout android:id="@+id/monthly_chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="Spending by category"/>
+    <LinearLayout android:id="@+id/category_chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>

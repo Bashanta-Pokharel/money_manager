@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/profile_greeting" style="@style/Label" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingBottom="10dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/balance_bg" android:padding="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AVAILABLE BALANCE" android:textColor="#DFEAFF" android:textSize="12sp" android:letterSpacing="0.12"/>
+        <TextView android:id="@+id/balance" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/white" android:textSize="34sp" android:textStyle="bold" android:paddingTop="8dp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/add_money" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Add money" app:icon="@drawable/ic_add" app:iconTint="@color/white" app:iconSize="18dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/spend_money" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Spend money" android:textColor="@color/debit" app:icon="@drawable/ic_remove" app:iconTint="@color/debit" app:iconSize="18dp"/>
+    </LinearLayout>
+    <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:orientation="vertical">
+        <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Monthly budget"/>
+        <TextView android:id="@+id/budget_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/brand" android:textStyle="bold" android:paddingTop="6dp"/>
+        <TextView android:id="@+id/limit_warning" style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:lineSpacingExtra="4dp" android:paddingTop="4dp"/>
+        <ProgressBar android:id="@+id/budget_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="16dp" android:layout_marginTop="8dp"
+            android:progressTint="@color/brand" android:progressBackgroundTint="@color/line"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/manage_budget" style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Set monthly limit" app:icon="@drawable/ic_sliders" app:iconSize="18dp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/summary" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical">
+        <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Overview"/>
+        <TextView android:id="@+id/overview_credit" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/credit" android:textSize="16sp" android:paddingTop="8dp"/>
+        <TextView android:id="@+id/overview_debit" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/debit" android:textSize="16sp" android:paddingTop="4dp"/>
+        <TextView android:id="@+id/overview_text" style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="5dp" android:paddingTop="8dp"/>
+    </LinearLayout>
+    <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Recent transactions" android:paddingTop="20dp" android:paddingBottom="10dp"/>
+    <LinearLayout android:id="@+id/recent_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/view_all" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="View full history"/>
+</LinearLayout>
