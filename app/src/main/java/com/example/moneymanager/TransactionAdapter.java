@@ -24,7 +24,7 @@ public class TransactionAdapter {
             ((TextView)row.findViewById(R.id.item_category)).setText(t.category);
             TextView amount = row.findViewById(R.id.item_amount);
             boolean credit = "CREDIT".equals(t.type);
-            amount.setText((credit ? "+ " : "− ") + Money.format(t.amount));
+            amount.setText((credit ? "+ " : "− ") + Money.display(context, t.amount));
             amount.setTextColor(context.getColor(credit ? R.color.credit : R.color.debit));
             ((TextView)row.findViewById(R.id.item_meta)).setText((credit ? "Credit" : "Debit") + " · " + t.date + " · " + Money.time(t.createdAt));
             TextView description = row.findViewById(R.id.item_description);

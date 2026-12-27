@@ -69,7 +69,7 @@ public class EntryActivity extends BaseActivity {
             setResult(RESULT_OK);
             finish();
         } catch (IllegalArgumentException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(this).setTitle("Unable to save").setMessage(e.getMessage()).setPositiveButton("OK", null).show();
+            new androidx.appcompat.app.AlertDialog.Builder(this).setTitle("Unable to save").setMessage(Money.hidden(this) && e.getMessage() != null && e.getMessage().startsWith("Insufficient Balance") ? "Insufficient balance for this expense." : e.getMessage()).setPositiveButton("OK", null).show();
         }
     }
     @Override protected void onSaveInstanceState(Bundle state) { super.onSaveInstanceState(state); state.putString("date", date); }

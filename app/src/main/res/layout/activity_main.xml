@@ -1,9 +1,15 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/surface_bg">
-    <TextView android:id="@+id/page_title" style="@style/Heading" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:paddingStart="20dp" android:paddingEnd="20dp"
-        android:paddingTop="16dp" android:paddingBottom="12dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="6dp">
+        <TextView android:id="@+id/page_title" style="@style/Heading" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/toggle_amounts"
+            style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="Hide"
+            android:textAllCaps="false" app:icon="@drawable/ic_visible" app:iconSize="20dp"/>
+    </LinearLayout>
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:fillViewport="true">
         <LinearLayout android:id="@+id/page_content" android:layout_width="match_parent"

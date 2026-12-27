@@ -7,6 +7,13 @@ import java.util.Locale;
 
 public final class Money {
     private Money() {}
+    public static boolean hidden(android.content.Context context) {
+        return context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+                .getBoolean("amounts_hidden", false);
+    }
+    public static String display(android.content.Context context, long paisa) {
+        return hidden(context) ? "Rs. ••••" : format(paisa);
+    }
     public static String format(long paisa) {
         return "Rs. " + String.format(Locale.US, "%,d.%02d", paisa / 100, paisa % 100);
     }

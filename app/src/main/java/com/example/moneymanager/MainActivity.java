@@ -53,6 +53,10 @@ public class MainActivity extends BaseActivity {
             filterCategory = state.getString("category", "All categories");
             filterDate = state.getString("date", "");
         }
+        findViewById(R.id.toggle_amounts).setOnClickListener(v -> {
+            settings.edit().putBoolean("amounts_hidden", !Money.hidden(this)).apply();
+            showPage();
+        });
         for (int i = 0; i < navIds.length; i++) {
             final int index = i;
             findViewById(navIds[i]).setOnClickListener(v -> { page = index; showPage(); });
@@ -64,6 +68,12 @@ public class MainActivity extends BaseActivity {
         if (content.getParent() instanceof android.view.View) {
             ((View)content.getParent()).scrollTo(0, 0);
         }
+        com.google.android.material.button.MaterialButton toggle = findViewById(R.id.toggle_amounts);
+        boolean hidden = Money.hidden(this);
+        toggle.setVisibility(page == 3 ? View.GONE : View.VISIBLE);
+        toggle.setText(hidden ? "Show" : "Hide");
+        toggle.setIconResource(hidden ? R.drawable.ic_hidden : R.drawable.ic_visible);
+        toggle.setContentDescription(hidden ? "Show monetary amounts" : "Hide monetary amounts");
         ((TextView)findViewById(R.id.page_title)).setText(titles[page]);
         for (int i = 0; i < navIds.length; i++) {
             View nav = findViewById(navIds[i]);
@@ -92,11 +102,11 @@ public class MainActivity extends BaseActivity {
         long credit = total(all, "CREDIT", ""), debit = total(all, "DEBIT", "");
         String today = Money.date(System.currentTimeMillis());
         long todaySpent = total(all, "DEBIT", today), monthSpent = total(all, "DEBIT", today.substring(0, 7));
-        text(R.id.balance, Money.format(db.balance()));
-        text(R.id.overview_credit, "Money added   " + Money.format(credit));
-        text(R.id.overview_debit, "Money spent   " + Money.format(debit));
-        text(R.id.overview_text, "Transactions   " + all.size() + "\nToday spent   " + Money.format(todaySpent)
-                + "\nThis month   " + Money.format(monthSpent));
+        text(R.id.balance, Money.display(this, db.balance()));
+        text(R.id.overview_credit, "Money added   " + Money.display(this, credit));
+        text(R.id.overview_debit, "Money spent   " + Money.display(this, debit));
+        text(R.id.overview_text, "Transactions   " + all.size() + "\nToday spent   " + Money.display(this, todaySpent)
+                + "\nThis month   " + Money.display(this, monthSpent));
         long income = total(all, "CREDIT", today.substring(0, 7));
         String mode = budgetMode();
         long limit = effectiveLimit(mode, income);
@@ -108,7 +118,7 @@ public class MainActivity extends BaseActivity {
             progress.setVisibility(View.GONE);
         } else if (limit == 0 && "percent".equals(mode)) {
             text(R.id.budget_status, "Waiting for monthly income");
-            text(R.id.limit_warning, basis + "\nIncome " + Money.format(income) + " · Spent " + Money.format(monthSpent));
+            text(R.id.limit_warning, basis + "\nIncome " + Money.display(this, income) + " · Spent " + Money.display(this, monthSpent));
             progress.setVisibility(View.GONE);
         } else {
             int warning = settings.getInt("warning", 80);
@@ -117,8 +127,8 @@ public class MainActivity extends BaseActivity {
             ((TextView)findViewById(R.id.budget_status)).setTextColor(
                     getColor(monthSpent >= limit || MonthlyBudget.progress(monthSpent, limit) >= warning ? R.color.debit : R.color.brand));
             long remaining = Math.max(0, limit - monthSpent);
-            text(R.id.limit_warning, basis + "\nSpent " + Money.format(monthSpent) + " of " + Money.format(limit)
-                    + "\nRemaining " + Money.format(remaining) + " · Alert at " + warning + "%");
+            text(R.id.limit_warning, basis + "\nSpent " + Money.display(this, monthSpent) + " of " + Money.display(this, limit)
+                    + "\nRemaining " + Money.display(this, remaining) + " · Alert at " + warning + "%");
             progress.setVisibility(View.VISIBLE);
             progress.setProgress(MonthlyBudget.progress(monthSpent, limit));
         }
@@ -207,7 +217,7 @@ public class MainActivity extends BaseActivity {
     }
     private void details(Transaction t) {
         TextView body = (TextView)LayoutInflater.from(this).inflate(R.layout.dialog_details, null);
-        body.setText("Type   " + t.type + "\nAmount   " + Money.format(t.amount) + "\nCategory   " + t.category
+        body.setText("Type   " + t.type + "\nAmount   " + Money.display(this, t.amount) + "\nCategory   " + t.category
                 + "\nDate   " + t.date + "\nTime   " + Money.time(t.createdAt)
                 + "\nNotes   " + (t.description.isEmpty() ? "—" : t.description));
         new AlertDialog.Builder(this).setTitle("Transaction details").setView(body)
@@ -226,9 +236,9 @@ public class MainActivity extends BaseActivity {
     private void reports() {
         inflate(R.layout.page_reports);
         List<Transaction> all = db.all();
-        text(R.id.report_totals, "Total income   " + Money.format(total(all, "CREDIT", ""))
-                + "\nTotal expenses   " + Money.format(total(all, "DEBIT", ""))
-                + "\nCurrent balance   " + Money.format(db.balance()));
+        text(R.id.report_totals, "Total income   " + Money.display(this, total(all, "CREDIT", ""))
+                + "\nTotal expenses   " + Money.display(this, total(all, "DEBIT", ""))
+                + "\nCurrent balance   " + Money.display(this, db.balance()));
         Map<String, Long> daily = new TreeMap<>(Collections.reverseOrder());
         Map<String, Long> monthly = new TreeMap<>(Collections.reverseOrder());
         Map<String, Long> categories = new LinkedHashMap<>();
@@ -248,7 +258,7 @@ public class MainActivity extends BaseActivity {
         for (Map.Entry<String, Long> entry : values.entrySet()) {
             if (count++ >= maxRows) break;
             View row = LayoutInflater.from(this).inflate(R.layout.item_chart, box, false);
-            ((TextView)row.findViewById(R.id.chart_label)).setText(entry.getKey() + "   ·   " + Money.format(entry.getValue()));
+            ((TextView)row.findViewById(R.id.chart_label)).setText(entry.getKey() + "   ·   " + Money.display(this, entry.getValue()));
             ((ProgressBar)row.findViewById(R.id.chart_bar)).setProgress((int)(100.0 * entry.getValue() / max));
             box.addView(row);
         }
@@ -296,15 +306,15 @@ public class MainActivity extends BaseActivity {
             boolean byPercent = modes.getCheckedRadioButtonId() == R.id.mode_percent;
             findViewById(R.id.percent_options).setVisibility(byPercent ? View.VISIBLE : View.GONE);
             findViewById(R.id.fixed_options).setVisibility(byPercent ? View.GONE : View.VISIBLE);
-            String message = "Income  " + Money.format(income) + "\nSpent  " + Money.format(spent);
+            String message = "Income  " + Money.display(this, income) + "\nSpent  " + Money.display(this, spent);
             try {
                 long cap = byPercent ? MonthlyBudget.percentageLimit(income,
                         MonthlyBudget.parsePercent(percent.getText().toString().trim()))
                         : Money.parse(fixed.getText().toString().trim());
                 int alert = warningPoint(warnings);
-                message += "\nLimit  " + Money.format(cap);
+                message += "\nLimit  " + Money.display(this, cap);
                 if (byPercent && income == 0) message += "\nAdd income to calculate your limit.";
-                else message += "\nWarning at  " + Money.format(MonthlyBudget.percentageLimit(cap, alert));
+                else message += "\nWarning at  " + Money.display(this, MonthlyBudget.percentageLimit(cap, alert));
             } catch (IllegalArgumentException e) { message += "\nEnter a valid limit to preview."; }
             text(R.id.budget_preview, message);
         };
