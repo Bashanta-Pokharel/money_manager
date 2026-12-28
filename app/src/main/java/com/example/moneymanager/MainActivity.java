@@ -13,6 +13,10 @@ import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.SeekBar;
+import android.widget.ImageView;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -34,6 +38,17 @@ public class MainActivity extends BaseActivity {
     private LinearLayout content;
     private TransactionAdapter adapter;
     private int page;
+    private final ActivityResultLauncher<String> photoPicker = registerForActivityResult(
+            new ActivityResultContracts.GetContent(), uri -> {
+                if (uri == null) return;
+                try {
+                    ProfilePhoto.save(this, uri);
+                    if (page == 3) ProfilePhoto.show(this, findViewById(R.id.settings_avatar));
+                    Toast.makeText(this, "Profile photo saved", Toast.LENGTH_SHORT).show();
+                } catch (java.io.IOException | RuntimeException e) {
+                    Toast.makeText(this, "Could not save this photo", Toast.LENGTH_SHORT).show();
+                }
+            });
     private String search = "", filterType = "All types", filterCategory = "All categories", filterDate = "";
     private final int[] navIds = {R.id.nav_home, R.id.nav_history, R.id.nav_reports, R.id.nav_settings};
     private final String[] titles = {"Money Manager", "Transaction history", "Reports & statistics", "Settings"};
@@ -96,6 +111,7 @@ public class MainActivity extends BaseActivity {
     }
     private void dashboard() {
         inflate(R.layout.page_dashboard);
+        ProfilePhoto.show(this, findViewById(R.id.home_avatar));
         String name = settings.getString("display_name", "");
         text(R.id.profile_greeting, name.isEmpty() ? "Guest profile · Manage your name in Settings" : "Welcome, " + name);
         List<Transaction> all = db.all();
@@ -274,6 +290,14 @@ public class MainActivity extends BaseActivity {
     }
     private void settingsPage() {
         inflate(R.layout.page_settings);
+        ImageView avatar = findViewById(R.id.settings_avatar);
+        ProfilePhoto.show(this, avatar);
+        findViewById(R.id.choose_photo).setOnClickListener(v -> photoPicker.launch("image/*"));
+        findViewById(R.id.remove_photo).setOnClickListener(v -> {
+            ProfilePhoto.remove(this);
+            ProfilePhoto.show(this, avatar);
+            Toast.makeText(this, "Profile photo removed", Toast.LENGTH_SHORT).show();
+        });
         EditText username = findViewById(R.id.username_input);
         username.setText(settings.getString("display_name", ""));
         findViewById(R.id.save_username).setOnClickListener(v -> {
@@ -285,12 +309,16 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.guest_profile).setOnClickListener(v -> {
             settings.edit().remove("display_name").apply();
             username.setText("");
+            ProfilePhoto.remove(this);
+            ProfilePhoto.show(this, avatar);
             Toast.makeText(this, "Guest profile active", Toast.LENGTH_SHORT).show();
         });
         RadioGroup modes = findViewById(R.id.limit_mode);
         RadioGroup warnings = findViewById(R.id.warning_group);
         EditText percent = findViewById(R.id.percent_input);
         EditText fixed = findViewById(R.id.limit_input);
+        SeekBar percentSlider = findViewById(R.id.percent_slider);
+        SeekBar amountSlider = findViewById(R.id.amount_slider);
         String mode = budgetMode();
         modes.check("percent".equals(mode) ? R.id.mode_percent : R.id.mode_fixed);
         percent.setText(String.valueOf(settings.getInt("percent", 80)));
@@ -306,6 +334,13 @@ public class MainActivity extends BaseActivity {
             boolean byPercent = modes.getCheckedRadioButtonId() == R.id.mode_percent;
             findViewById(R.id.percent_options).setVisibility(byPercent ? View.VISIBLE : View.GONE);
             findViewById(R.id.fixed_options).setVisibility(byPercent ? View.GONE : View.VISIBLE);
+            try {
+                percentSlider.setProgress(MonthlyBudget.parsePercent(percent.getText().toString().trim()) - 1);
+            } catch (IllegalArgumentException ignored) {}
+            try {
+                long value = Money.parse(fixed.getText().toString().trim());
+                amountSlider.setProgress((int)Math.max(0, Math.min(99, value / 100000 - 1)));
+            } catch (IllegalArgumentException ignored) {}
             String message = "Income  " + Money.display(this, income) + "\nSpent  " + Money.display(this, spent);
             try {
                 long cap = byPercent ? MonthlyBudget.percentageLimit(income,
@@ -318,6 +353,20 @@ public class MainActivity extends BaseActivity {
             } catch (IllegalArgumentException e) { message += "\nEnter a valid limit to preview."; }
             text(R.id.budget_preview, message);
         };
+        percentSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (fromUser) percent.setText(String.valueOf(progress + 1));
+            }
+            public void onStartTrackingTouch(SeekBar bar) {}
+            public void onStopTrackingTouch(SeekBar bar) {}
+        });
+        amountSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (fromUser) fixed.setText(String.valueOf((progress + 1) * 1000));
+            }
+            public void onStartTrackingTouch(SeekBar bar) {}
+            public void onStopTrackingTouch(SeekBar bar) {}
+        });
         modes.setOnCheckedChangeListener((group, checked) -> preview.run());
         warnings.setOnCheckedChangeListener((group, checked) -> preview.run());
         TextWatcher watcher = new TextWatcher() {

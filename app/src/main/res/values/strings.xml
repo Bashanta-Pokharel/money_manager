@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">MoneyManager</string>
+    <string name="developer_credit">Developed by Bashanta Pokharel</string>
 </resources>

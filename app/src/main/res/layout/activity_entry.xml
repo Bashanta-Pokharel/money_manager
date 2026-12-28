@@ -13,5 +13,6 @@
             <EditText android:id="@+id/description_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:minLines="2" android:hint="Add a note"/>
         </LinearLayout>
         <com.google.android.material.button.MaterialButton android:id="@+id/save_entry" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Save transaction"/>
+        <include layout="@layout/footer_credit"/>
     </LinearLayout>
 </ScrollView>
