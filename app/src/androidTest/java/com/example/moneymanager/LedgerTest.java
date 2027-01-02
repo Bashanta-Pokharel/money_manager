@@ -23,6 +23,18 @@ public class LedgerTest {
     private Transaction transaction(String type, long amount, String category) {
         return new Transaction(type, amount, category, "", "2026-12-01");
     }
+    @Test public void goalsAndCategoryBudgetsPersist() {
+        db.saveGoal(0, "Laptop", 100000, 25000, "2027-12-01");
+        db.categoryBudget("Food", 50000);
+        db.addCategory("DEBIT", "Books");
+        try (android.database.Cursor c = db.goals()) {
+            assertTrue(c.moveToFirst());
+            assertEquals(25000, c.getLong(c.getColumnIndexOrThrow("saved")));
+            db.deleteGoal(c.getLong(c.getColumnIndexOrThrow("id")));
+        }
+        assertTrue(db.categories("DEBIT").contains("Books"));
+        try (android.database.Cursor c = db.categoryBudgets()) { assertTrue(c.moveToFirst()); }
+    }
     @Test public void creditDebitAndRejectOverspend() {
         db.save(transaction("CREDIT", 1000000, "Salary"));
         db.save(transaction("DEBIT", 132500, "Medicine"));

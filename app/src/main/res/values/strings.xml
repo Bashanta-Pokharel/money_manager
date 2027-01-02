@@ -1,4 +1,9 @@
 <resources>
-    <string name="app_name">MoneyManager</string>
+    <string name="app_name">Money Manager</string>
     <string name="developer_credit">Developed by Bashanta Pokharel</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_budget">Budget</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_profile">Profile</string>
 </resources>

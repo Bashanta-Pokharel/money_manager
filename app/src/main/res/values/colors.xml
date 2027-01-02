@@ -1,11 +1,24 @@
 <resources>
-    <color name="ink">#172744</color>
-    <color name="muted">#4F6078</color>
-    <color name="brand">#2458BC</color>
-    <color name="surface_bg">#F1F5FC</color>
+    <color name="ink">#0F172A</color>
+    <color name="muted">#64748B</color>
+    <color name="brand">#163B8A</color>
+    <color name="brand_dark">#0D2459</color>
+    <color name="accent">#0D9488</color>
+    <color name="surface_bg">#F5F7FB</color>
     <color name="white">#FFFFFF</color>
-    <color name="credit">#2458BC</color>
-    <color name="debit">#C5344B</color>
-    <color name="line">#D9E3F4</color>
-    <color name="accent_red">#C5344B</color>
+    <color name="credit">#0F9D68</color>
+    <color name="debit">#D93848</color>
+    <color name="warning">#D97706</color>
+    <color name="credit_bg">#E6F7F0</color>
+    <color name="debit_bg">#FDECEF</color>
+    <color name="warning_bg">#FEF3C7</color>
+    <color name="brand_soft_bg">#E8EFFB</color>
+    <color name="accent_soft_bg">#E6F7F5</color>
+    <color name="line">#E2E8F0</color>
+    <color name="accent_red">#D93848</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="card_elevated">#F0F4FA</color>
+    <color name="nav_surface">#FFFFFF</color>
+    <color name="nav_active_indicator">#E0E8FA</color>
+    <bool name="light_system_bars">true</bool>
 </resources>

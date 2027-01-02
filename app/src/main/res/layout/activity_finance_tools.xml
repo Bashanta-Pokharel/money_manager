@@ -1,0 +1,14 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="@color/surface_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <Button android:id="@+id/tools_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Back"/>
+        <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Savings goals"/>
+        <Button android:id="@+id/new_goal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Create goal"/>
+        <LinearLayout android:id="@+id/goals_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        <TextView style="@style/Heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Category budgets" android:paddingTop="16dp"/>
+        <Button android:id="@+id/new_category_budget" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Set category budget"/>
+        <LinearLayout android:id="@+id/category_budgets" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        <Button android:id="@+id/new_category" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Add custom category"/>
+        <include layout="@layout/footer_credit"/>
+    </LinearLayout>
+</ScrollView>

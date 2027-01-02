@@ -9,15 +9,32 @@ public class SplashActivity extends BaseActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable open = () -> {
         if (!isFinishing()) {
-            startActivity(new Intent(this, MainActivity.class));
+            boolean active = SessionManager.hasActiveSession(this);
+            Intent intent = new Intent(this, active ? MainActivity.class : LoginActivity.class);
+            if (!active) {
+                intent.putExtra(LoginActivity.EXTRA_FROM_SPLASH, true);
+            }
+            startActivity(intent);
             finish();
         }
     };
-    @Override protected void onCreate(Bundle state) {
+
+    @Override
+    protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_splash);
         fitSystemBars();
     }
-    @Override protected void onResume() { super.onResume(); handler.postDelayed(open, 650); }
-    @Override protected void onPause() { handler.removeCallbacks(open); super.onPause(); }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        handler.postDelayed(open, 550);
+    }
+
+    @Override
+    protected void onPause() {
+        handler.removeCallbacks(open);
+        super.onPause();
+    }
 }
